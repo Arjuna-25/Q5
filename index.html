@@ -1,1 +1,172 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Doubly Linked Circular List in C</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f3f3;
+            margin: 20px;
+        }
+        h1, h2 {
+            text-align: center;
+        }
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        pre {
+            background: #1e1e1e;
+            color: #eaeaea;
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+            font-size: 14px;
+        }
+        ul {
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>📘 Doubly Linked Circular List</h1>
+<h2>Using Header Node (C Program)</h2>
+
+<div class="container">
+
+<p>This program implements a <b>doubly linked circular list</b> with a header node and supports:</p>
+<ul>
+    <li>Insertion at the end</li>
+    <li>Deletion of a specific node</li>
+    <li>Forward traversal</li>
+    <li>Reverse traversal</li>
+</ul>
+
+<pre>
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+typedef struct Node {
+    int data;
+    struct Node *prev, *next;
+} Node;
+
+Node* createHeader() {
+    Node* header = (Node*)malloc(sizeof(Node));
+    header-&gt;data = -1;
+    header-&gt;next = header;
+    header-&gt;prev = header;
+    return header;
+}
+
+void insertNode(Node* header, int value) {
+    Node* newNode = (Node*)malloc(sizeof(Node));
+    newNode-&gt;data = value;
+
+    Node* last = header-&gt;prev;
+
+    newNode-&gt;next = header;
+    newNode-&gt;prev = last;
+    last-&gt;next = newNode;
+    header-&gt;prev = newNode;
+
+    printf("Inserted: %d\\n", value);
+}
+
+void deleteNode(Node* header, int value) {
+    if (header-&gt;next == header) {
+        printf("List is EMPTY!\\n");
+        return;
+    }
+
+    Node* temp = header-&gt;next;
+    while (temp != header) {
+        if (temp-&gt;data == value) {
+            temp-&gt;prev-&gt;next = temp-&gt;next;
+            temp-&gt;next-&gt;prev = temp-&gt;prev;
+            free(temp);
+            printf("Deleted: %d\\n", value);
+            return;
+        }
+        temp = temp-&gt;next;
+    }
+    printf("Element %d not found!\\n", value);
+}
+
+void displayForward(Node* header) {
+    if (header-&gt;next == header) {
+        printf("List is EMPTY!\\n");
+        return;
+    }
+
+    Node* temp = header-&gt;next;
+    printf("Forward List: ");
+    while (temp != header) {
+        printf("%d ", temp-&gt;data);
+        temp = temp-&gt;next;
+    }
+    printf("\\n");
+}
+
+void displayReverse(Node* header) {
+    if (header-&gt;prev == header) {
+        printf("List is EMPTY!\\n");
+        return;
+    }
+
+    Node* temp = header-&gt;prev;
+    printf("Reverse List: ");
+    while (temp != header) {
+        printf("%d ", temp-&gt;data);
+        temp = temp-&gt;prev;
+    }
+    printf("\\n");
+}
+
+int main() {
+    Node* header = createHeader();
+    int choice, val;
+
+    while (1) {
+        printf("\n--- Doubly Linked Circular List Menu ---\n");
+        printf("1. Insert\n2. Delete\n3. Display Forward\n4. Display Reverse\n5. Exit\n");
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+
+        switch (choice) {
+            case 1:
+                printf("Enter value to insert: ");
+                scanf("%d", &val);
+                insertNode(header, val);
+                break;
+            case 2:
+                printf("Enter value to delete: ");
+                scanf("%d", &val);
+                deleteNode(header, val);
+                break;
+            case 3:
+                displayForward(header);
+                break;
+            case 4:
+                displayReverse(header);
+                break;
+            case 5:
+                exit(0);
+            default:
+                printf("Invalid choice!\\n");
+        }
+    }
+    return 0;
+}
+</pre>
+
+</div>
+
+</body>
+</html>
 
